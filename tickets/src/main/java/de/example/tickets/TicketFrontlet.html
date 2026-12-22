@@ -1,0 +1,67 @@
+<div xmlns:m="https://meak.dev/xsd" class="tickets">
+    <style>
+        .tickets { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:1.6rem; align-items:start }
+        .tickets form,.card { padding:1.35rem; background:white; border:1px solid var(--line); border-radius:14px; box-shadow:0 4px 10px #142c3d04 }
+        .tickets form { grid-column:2; grid-row:1; border-top:4px solid var(--brand) }
+        .tickets h3 { margin:0 0 1rem; font-size:1.15rem }
+        .tickets label { display:block; font-size:.85rem; font-weight:600; margin:.8rem 0 .35rem }
+        .tickets input,.tickets select,.tickets textarea { width:100%; min-width:0; padding:.7rem; border:1px solid #bdced5; border-radius:8px; font:inherit; background:#fafcfc; color:inherit }
+        .tickets button { width:100%; margin-top:1rem; padding:.8rem; border:0; border-radius:8px; background:var(--brand); color:white; font:inherit; font-weight:600; cursor:pointer }
+        .tickets button:hover { background:#03534e }
+        .tickets .error,.tickets m\:message { color:#b42318; font-size:.85rem }
+        .card { margin-bottom:1rem; overflow-wrap:anywhere }
+        .card .head { display:flex; justify-content:space-between; align-items:center }
+        .card h4 { margin:.6rem 0 .25rem; font-size:1.12rem }
+        .card p { margin:.2rem 0 .65rem; color:#374f60; white-space:pre-line }
+        .card small,.card .id { color:var(--muted); font-size:.83rem }
+        .card .id { font-weight:650; letter-spacing:.05em }
+        .card .pill { border-radius:999px; padding:.2rem .7rem; font-size:.78rem; font-weight:600; background:#e2eefc; color:#204e85 }
+        .card .antwort { margin-top:1rem; padding:.85rem 1rem; border-left:3px solid #219680; background:#ecf8f5; border-radius:4px }
+        .antwort b { color:#076158; font-size:.9rem; margin-right:.4rem }
+        .antwort p { margin:.25rem 0 0 }
+        @media(max-width:820px) {
+            .tickets { display:block }
+            .tickets form,.card { padding:1rem; margin-bottom:1rem }
+        }
+    </style>
+
+    <form m:if="${!support}" m:binding="neuesTicket">
+        <h3>Neues Ticket eröffnen</h3>
+        <label for="betreff" m:binding="betreff" m:error-class="error">Betreff</label>
+        <input m:binding="betreff" id="betreff" type="text" maxlength="120"/>
+        <m:message message-for="betreff"/>
+        <label for="beschreibung" m:binding="beschreibung" m:error-class="error">Beschreibung</label>
+        <textarea m:binding="beschreibung" id="beschreibung" rows="5" maxlength="4000"></textarea>
+        <m:message message-for="beschreibung"/>
+        <button type="submit" m:action="neuesTicket">Ticket absenden</button>
+    </form>
+
+    <form m:if="${support}" m:binding="antwort">
+        <h3>Antwort an Kunden senden</h3>
+        <label for="ticketId" m:binding="ticketId" m:error-class="error">Ticket</label>
+        <select m:binding="ticketId" id="ticketId">
+            <option m:repeat="t:offeneTickets" value="${t.id}">${t.id} · ${t.betreff} (${t.kundenName})</option>
+        </select>
+        <m:message message-for="ticketId"/>
+        <label for="text" m:binding="text" m:error-class="error">Antwort</label>
+        <textarea m:binding="text" id="text" rows="5" maxlength="4000"></textarea>
+        <m:message message-for="text"/>
+        <button type="submit" m:action="antworten">Antwort senden</button>
+    </form>
+
+    <div>
+        <div m:repeat="ticket:tickets" class="card" id="ticket-${ticket.id}">
+            <div class="head">
+                <span class="id">${ticket.id}</span>
+                <span class="pill">${ticket.status}</span>
+            </div>
+            <h4>${ticket.betreff}</h4>
+            <p>${ticket.beschreibung}</p>
+            <small>Eröffnet am ${ticket.erstelltAm} · ${ticket.kundenName}</small>
+            <div m:repeat="a:ticket.antworten" class="antwort">
+                <b>${a.autor}</b> <small>${a.datum}</small>
+                <p>${a.text}</p>
+            </div>
+        </div>
+    </div>
+</div>

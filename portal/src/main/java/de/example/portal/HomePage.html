@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:m="https://meak.dev/xsd">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Kundenportal · Service</title>
+    <style>
+        :root { --ink:#142c3d; --muted:#52697a; --line:#d6e0e5; --brand:#076f68; }
+        * { box-sizing:border-box }
+        body { margin:0; font:16px/1.5 system-ui,sans-serif; background:#f2f6f7; color:var(--ink) }
+        header { background:var(--ink); color:white }
+        nav,main { max-width:1190px; margin:auto; padding:0 4% }
+        nav { display:flex; align-items:center; justify-content:space-between; padding-block:1.15rem; gap:.3rem; flex-wrap:wrap }
+        .brand { display:flex; align-items:center; gap:.65rem; font-size:1.12rem; font-weight:700 }
+        .brand::before { content:""; width:1rem; height:1rem; border:4px solid #68debf; border-radius:50% 50% 50% 3px }
+        .who { color:#d5e4ec; font-size:.9rem }
+        main { padding-block:2.5rem }
+        h1 { font-size:clamp(1.7rem,4vw,2.4rem); letter-spacing:-.04em; line-height:1.2; margin:.25rem 0 1.8rem }
+        .section { font-size:.75rem; font-weight:700; color:var(--brand); letter-spacing:.13em; text-transform:uppercase }
+        @media(max-width:600px) { main { padding-block:1.5rem } nav { flex-direction:column; align-items:start } }
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <div class="brand">Kundenportal</div>
+        <div class="who">${name} · ${role}</div>
+    </nav>
+</header>
+<main>
+    <div class="section">Service &amp; Support</div>
+    <h1>Ticketübersicht</h1>
+    <m:frontlet-container container-id="tickets" default-frontlet="TicketFrontlet"/>
+</main>
+</body>
+</html>

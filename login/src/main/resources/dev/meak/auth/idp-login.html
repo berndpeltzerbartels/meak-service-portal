@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:m="https://meak.dev/xsd">
+<head>
+    <title>Zentrale Anmeldung</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <style>
+        * { box-sizing:border-box }
+        body { margin:0; font:16px/1.5 system-ui,sans-serif; background:#f2f6f7; color:#142c3d }
+        main { display:grid; min-height:100vh; place-items:center; padding:1rem }
+        form { width:min(100%,430px); padding:clamp(1.25rem,5vw,2.25rem); background:white; border-radius:16px; border-top:5px solid #076f68; box-shadow:0 12px 40px #142c3d10 }
+        small { color:#076f68; font-weight:700; letter-spacing:.12em; text-transform:uppercase }
+        h1 { font-size:1.75rem; letter-spacing:-.04em; margin:.4rem 0 }
+        p { color:#52697a; margin:0 0 1.75rem }
+        label { display:block; font-size:.88rem; font-weight:600; margin:1rem 0 .4rem }
+        input,button { width:100%; padding:.75rem; font:inherit; border:1px solid #bdced5; border-radius:8px }
+        button { margin-top:1.5rem; border:0; background:#076f68; color:white; font-weight:600; cursor:pointer }
+        .error { color:#b42318 }
+    </style>
+</head>
+<body>
+<main>
+    <form m:binding="login">
+        <small>Service &amp; Support</small>
+        <h1>Zentrale Anmeldung</h1>
+        <p>Ein Zugang für Kundenportal und Ticketsystem.</p>
+        <div class="error"><m:global-messages/></div>
+        <label m:binding="username" m:error-class="error" for="username">Benutzername</label>
+        <input m:binding="username" type="text" id="username" name="username" autocomplete="username"/>
+        <label m:binding="password" m:error-class="error" for="password">Passwort</label>
+        <input m:binding="password" type="password" id="password" name="password" autocomplete="current-password"/>
+        <input type="hidden" name="state" m:binding="state" id="state"/>
+        <input type="hidden" name="redirectUri" m:binding="redirectUri" id="redirectUri"/>
+        <button m:action="login" type="submit">Anmelden</button>
+    </form>
+</main>
+</body>
+</html>

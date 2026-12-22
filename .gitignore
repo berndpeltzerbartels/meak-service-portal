@@ -1,0 +1,8 @@
+run/
+**/data/
+**/build/
+**/.gradle/
+
+.DS_Store
+node_modules/
+/screens/
